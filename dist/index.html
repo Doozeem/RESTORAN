@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DoozeKuliner | Pesan Antar, Reservasi, Katering</title>
+    <meta
+      name="description"
+      content="DoozeKuliner khas Nusantara dan Aceh. Pesan antar cepat, reservasi meja, dan katering acara keluarga maupun kantor."
+    />
+    <meta name="theme-color" content="#8f1731" />
+    <meta name="background-color" content="#fff8ef" />
+    <meta name="application-name" content="DoozeKuliner" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="DoozeKuliner" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-64.png" sizes="64x64" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              maroon: {
+                50: "#fdf2f3",
+                100: "#fde7ea",
+                500: "#8f1731",
+                600: "#7b132a",
+                700: "#671024",
+              },
+              spice: {
+                200: "#ffd2a1",
+                400: "#ff9d3b",
+                500: "#f17a1f",
+                600: "#d76514",
+              },
+              cream: "#fff8ef",
+            },
+            boxShadow: {
+              glow: "0 10px 35px rgba(143, 23, 49, 0.25)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --bg-cream: #fff8ef;
+        --text-dark: #311018;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        color: var(--text-dark);
+        background:
+          radial-gradient(circle at 10% 10%, #fde7ea 0%, transparent 35%),
+          radial-gradient(circle at 90% 20%, #ffe2c4 0%, transparent 30%),
+          var(--bg-cream);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        opacity: 0.28;
+        background-image:
+          radial-gradient(rgba(143, 23, 49, 0.09) 0.8px, transparent 0.8px),
+          radial-gradient(rgba(241, 122, 31, 0.08) 0.8px, transparent 0.8px);
+        background-size:
+          26px 26px,
+          38px 38px;
+        background-position:
+          0 0,
+          19px 19px;
+      }
+
+      ::selection {
+        background: #8f1731;
+        color: #fff;
+      }
+
+      .font-display {
+        font-family: "Fraunces", serif;
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(6px);
+      }
+
+      .hero-noise {
+        background:
+          radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.15), transparent 44%),
+          radial-gradient(circle at 82% 15%, rgba(241, 122, 31, 0.26), transparent 32%),
+          linear-gradient(95deg, rgba(103, 16, 36, 0.9), rgba(103, 16, 36, 0.3));
+      }
+
+      .float-blob {
+        animation: drift 9s ease-in-out infinite;
+      }
+
+      .float-blob-slow {
+        animation: drift 13s ease-in-out infinite reverse;
+      }
+
+      .subtle-pulse {
+        animation: pulseGlow 3.5s ease-in-out infinite;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px) scale(0.98);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .card-spotlight {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card-spotlight::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.25) 40%, transparent 55%);
+        transform: translateX(-140%);
+        transition: transform 0.7s ease;
+      }
+
+      .card-spotlight:hover::after {
+        transform: translateX(140%);
+      }
+
+      .soft-scroll::-webkit-scrollbar {
+        height: 6px;
+      }
+
+      .soft-scroll::-webkit-scrollbar-thumb {
+        background: rgba(143, 23, 49, 0.3);
+        border-radius: 999px;
+      }
+
+      @keyframes drift {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        50% {
+          transform: translate3d(0, -14px, 0) scale(1.04);
+        }
+      }
+
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          box-shadow:
+            0 0 0 0 rgba(241, 122, 31, 0.28),
+            0 10px 35px rgba(143, 23, 49, 0.18);
+        }
+        70% {
+          box-shadow:
+            0 0 0 14px rgba(241, 122, 31, 0),
+            0 10px 35px rgba(143, 23, 49, 0.18);
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-CWWVvztk.js"></script>
+  </head>
+  <body class="min-h-screen">
+    <header class="sticky top-0 z-50 border-b border-maroon-100/80 glass">
+      <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
+        <a href="#" class="group flex items-center gap-3">
+          <span
+            class="relative grid h-10 w-10 place-content-center overflow-hidden rounded-2xl bg-gradient-to-br from-maroon-700 via-maroon-600 to-spice-500 text-white shadow-lg shadow-maroon-200 transition group-hover:scale-105 sm:h-11 sm:w-11"
+          >
+            <span class="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-spice-300/80 blur-[2px]"></span>
+            <span class="absolute inset-[2px] rounded-xl border border-white/25"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="relative z-10 h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 13h16c0 3.3-2.7 6-6 6h-4c-3.3 0-6-2.7-6-6Z" />
+              <path d="M8 9c1-1.2 1-2.8 0-4M12 8c1-1.2 1-2.8 0-4M16 9c1-1.2 1-2.8 0-4" />
+            </svg>
+            <span class="absolute -bottom-1 -right-1 rounded-full bg-white px-1.5 py-0.5 text-[9px] font-extrabold leading-none text-maroon-700">DK</span>
+          </span>
+          <div>
+            <p class="text-[13px] font-extrabold leading-4 text-maroon-700 sm:text-sm">DoozeKuliner</p>
+            <p class="text-[11px] text-maroon-600 sm:text-xs">Rempah Nusantara & Aceh</p>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-2 lg:flex">
+          <a href="#menu" class="rounded-full px-3 py-1.5 text-sm font-bold text-maroon-700 transition hover:bg-maroon-50">Menu</a>
+          <a href="#reservasi" class="rounded-full px-3 py-1.5 text-sm font-bold text-maroon-700 transition hover:bg-maroon-50">Bukber</a>
+          <a href="#lokasi" class="rounded-full px-3 py-1.5 text-sm font-bold text-maroon-700 transition hover:bg-maroon-50">Lokasi</a>
+        </nav>
+
+        <button
+          type="button"
+          data-open-quick-menu
+          class="rounded-full bg-spice-500 px-4 py-2 text-sm font-extrabold text-white sm:hidden"
+        >
+          Pesan
+        </button>
+
+        <div class="hidden items-center gap-3 sm:flex">
+          <button
+            type="button"
+            data-install-app
+            class="hidden rounded-full border border-maroon-200 bg-white px-4 py-2 text-sm font-bold text-maroon-700 transition hover:bg-maroon-50"
+          >
+            Install App
+          </button>
+          <p class="text-sm font-semibold text-maroon-700">Buka 10.00 - 22.00 WIB</p>
+          <a
+            href="#reservasi"
+            class="rounded-full bg-maroon-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-maroon-700"
+            >Reservasi Cepat</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="pb-24 sm:pb-0">
+      <section class="relative isolate overflow-hidden">
+        <img
+          src="./assets/images/asli/hero-doozekuliner.jpg"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1900&q=80';"
+          alt="Close-up hidangan ayam berbumbu khas Nusantara"
+          class="h-[76vh] min-h-[500px] w-full object-cover sm:h-[88vh] sm:min-h-[620px]"
+        />
+        <div class="hero-noise absolute inset-0"></div>
+        <div class="absolute -left-16 top-28 h-44 w-44 rounded-full bg-spice-500/35 blur-2xl float-blob"></div>
+        <div class="absolute right-0 top-16 h-64 w-64 rounded-full bg-white/15 blur-3xl float-blob-slow"></div>
+
+        <div class="absolute inset-0 mx-auto flex max-w-6xl items-end px-4 pb-6 pt-20 sm:items-center sm:px-6 sm:pb-0 sm:pt-0">
+          <div class="grid w-full items-end gap-5 sm:gap-7 lg:grid-cols-[1.05fr_0.95fr]">
+            <div class="reveal max-w-2xl text-white" data-reveal>
+              <p class="mb-2 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider sm:mb-3 sm:px-4 sm:py-2 sm:text-xs">
+                Rasa Pedas Gurih Khas Aceh
+              </p>
+              <h1 class="font-display text-[1.75rem] leading-tight sm:text-5xl lg:text-6xl">
+                Cita Rasa Asli Rempah Pilihan, Langsung ke Meja Anda.
+              </h1>
+              <p class="mt-3 max-w-xl text-[13px] text-white/90 sm:mt-4 sm:text-base">
+                Solusi cepat untuk makan keluarga, rapat kantor, dan acara spesial. Pesan antar, reservasi meja, atau katering dalam
+                satu klik.
+              </p>
+
+              <div class="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
+                <a
+                  data-wa-order
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="subtle-pulse w-full rounded-full bg-spice-500 px-6 py-3 text-center text-sm font-extrabold text-white transition hover:bg-spice-600 sm:w-auto"
+                  >Pesan Pesan Antar</a
+                >
+                <a
+                  href="#reservasi"
+                  class="w-full rounded-full border-2 border-white/90 bg-white/10 px-6 py-3 text-center text-sm font-extrabold text-white transition hover:bg-white hover:text-maroon-700 sm:w-auto"
+                  >Reservasi Meja</a
+                >
+              </div>
+
+              <div class="mt-3 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
+                <span class="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white sm:px-3 sm:text-[11px]">Halal</span>
+                <span class="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white sm:px-3 sm:text-[11px]">Higienis</span>
+                <span class="inline-flex items-center gap-1 rounded-full border border-spice-300/80 bg-spice-500/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white sm:px-3 sm:text-[11px]">Open Now</span>
+              </div>
+
+              <div class="mt-5 grid max-w-xl grid-cols-2 gap-2 text-center text-[11px] sm:mt-8 sm:grid-cols-3 sm:gap-3 sm:text-sm">
+                <div class="rounded-xl border border-white/20 bg-white/10 p-3">
+                  <p class="text-base font-extrabold sm:text-lg">4.9/5</p>
+                  <p class="text-white/80">1.280+ ulasan</p>
+                </div>
+                <div class="rounded-xl border border-white/20 bg-white/10 p-3">
+                  <p class="text-base font-extrabold sm:text-lg">128+</p>
+                  <p class="text-white/80">Pesanan hari ini</p>
+                </div>
+                <div class="col-span-2 rounded-xl border border-white/20 bg-white/10 p-3 sm:col-span-1">
+                  <p class="text-base font-extrabold sm:text-lg">20-30 mnt</p>
+                  <p class="text-white/80">Estimasi antar</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative hidden lg:block" data-reveal>
+              <article class="reveal rounded-3xl border border-white/20 bg-white/10 p-4 text-white shadow-2xl backdrop-blur-md" data-reveal>
+                <img
+                  src="./assets/images/asli/signature-mie-aceh.jpg"
+                  onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=1200&q=80';"
+                  alt="Mie Aceh asap panas"
+                  class="h-60 w-full rounded-2xl object-cover"
+                  loading="lazy"
+                />
+                <div class="mt-4 flex items-start justify-between gap-3">
+                  <div>
+                    <p class="text-xs uppercase tracking-wide text-white/80">Signature Dish</p>
+                    <h3 class="font-display text-2xl leading-tight">Mie Aceh Daging Asap</h3>
+                  </div>
+                  <p class="rounded-full bg-spice-500 px-3 py-1 text-xs font-extrabold">Best Seller</p>
+                </div>
+                <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+                  <p class="rounded-xl bg-white/10 px-3 py-2">Ready 12-15 menit</p>
+                  <p class="rounded-xl bg-white/10 px-3 py-2">Pedas level 1-5</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y border-maroon-100/70 bg-white/70">
+        <div class="soft-scroll mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-3 sm:gap-3 sm:px-6 sm:py-4">
+          <p class="whitespace-nowrap rounded-full border border-maroon-100 bg-white px-3 py-1.5 text-[11px] font-bold text-maroon-700 sm:px-4 sm:py-2 sm:text-xs">Bumbu segar tiap pagi</p>
+          <p class="whitespace-nowrap rounded-full border border-maroon-100 bg-white px-3 py-1.5 text-[11px] font-bold text-maroon-700 sm:px-4 sm:py-2 sm:text-xs">Pilihan paket keluarga</p>
+          <p class="whitespace-nowrap rounded-full border border-maroon-100 bg-white px-3 py-1.5 text-[11px] font-bold text-maroon-700 sm:px-4 sm:py-2 sm:text-xs">Melayani katering kantor</p>
+          <p class="whitespace-nowrap rounded-full border border-maroon-100 bg-white px-3 py-1.5 text-[11px] font-bold text-maroon-700 sm:px-4 sm:py-2 sm:text-xs">Delivery area Banda Aceh</p>
+          <p class="whitespace-nowrap rounded-full border border-maroon-100 bg-white px-3 py-1.5 text-[11px] font-bold text-maroon-700 sm:px-4 sm:py-2 sm:text-xs">Pilihan menu ramah anak</p>
+        </div>
+      </section>
+
+      <section class="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 sm:pt-10">
+        <div class="reveal rounded-3xl border border-maroon-100/70 bg-white/85 p-5 shadow-lg shadow-maroon-100/30 sm:p-8" data-reveal>
+          <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold uppercase tracking-wide text-maroon-600">Paket Best Seller</p>
+              <h2 class="font-display text-[1.75rem] text-maroon-700 sm:text-4xl">Paket Cepat Order Hari Ini</h2>
+              <p class="mt-1 text-[13px] text-maroon-600 sm:text-sm">Dirancang untuk bantu pelanggan cepat pilih tanpa mikir lama.</p>
+            </div>
+            <a data-wa-order target="_blank" rel="noopener noreferrer" class="w-full rounded-full bg-spice-500 px-5 py-2.5 text-center text-sm font-extrabold text-white transition hover:bg-spice-600 sm:w-auto sm:py-2">Pesan Paket via WA</a>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <article class="rounded-2xl border border-maroon-100 bg-cream p-4">
+              <p class="inline-flex rounded-full bg-maroon-700 px-3 py-1 text-xs font-bold text-white">Paling Laku</p>
+              <h3 class="mt-3 text-lg font-extrabold text-maroon-700">Paket Hemat Berdua</h3>
+              <p class="mt-1 text-sm text-maroon-600">2 menu utama + 2 minuman + sambal ganja</p>
+              <p class="mt-3 text-xl font-extrabold text-spice-600">Rp 79.000</p>
+            </article>
+
+            <article class="rounded-2xl border border-spice-300 bg-white p-4 shadow-md shadow-spice-100">
+              <p class="inline-flex rounded-full bg-spice-500 px-3 py-1 text-xs font-bold text-white">Recommended</p>
+              <h3 class="mt-3 text-lg font-extrabold text-maroon-700">Paket Keluarga 4 Orang</h3>
+              <p class="mt-1 text-sm text-maroon-600">Ayam tangkap, mie aceh, sayur, minuman keluarga</p>
+              <p class="mt-3 text-xl font-extrabold text-spice-600">Rp 169.000</p>
+            </article>
+
+            <article class="rounded-2xl border border-maroon-100 bg-cream p-4">
+              <p class="inline-flex rounded-full bg-maroon-700 px-3 py-1 text-xs font-bold text-white">Acara Kantor</p>
+              <h3 class="mt-3 text-lg font-extrabold text-maroon-700">Paket Nasi Kotak 20+</h3>
+              <p class="mt-1 text-sm text-maroon-600">Menu custom + pengantaran tepat waktu</p>
+              <p class="mt-3 text-xl font-extrabold text-spice-600">Mulai Rp 28.000/box</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="scroll-mt-24 mx-auto w-full max-w-6xl px-4 py-10 sm:scroll-mt-28 sm:px-6 sm:py-14">
+        <div class="reveal rounded-3xl border border-maroon-100/70 bg-white/80 p-5 shadow-xl shadow-maroon-100/30 sm:p-8" data-reveal>
+          <div class="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-8">
+            <div>
+              <p class="text-sm font-bold uppercase tracking-wide text-maroon-600">Kategori Menu</p>
+              <h2 class="font-display text-[1.75rem] text-maroon-700 sm:text-4xl">Pilih Menu Favorit Anda</h2>
+              <p class="mt-2 text-[13px] text-maroon-600 sm:text-sm">Klik tab kategori, lalu tambah item ke keranjang dalam satu tap.</p>
+            </div>
+            <div class="w-full rounded-full border border-maroon-100 bg-maroon-50 px-4 py-2 text-center text-sm font-bold text-maroon-700 sm:w-auto sm:text-left">
+              Keranjang: <span id="orderCount">0</span> item
+            </div>
+          </div>
+
+          <div
+            id="menuTabs"
+            class="soft-scroll sticky top-[4.3rem] z-20 -mx-1 mb-6 flex gap-2 overflow-x-auto rounded-2xl bg-cream/95 px-1 py-2 backdrop-blur sm:top-[4.9rem] sm:mx-0 sm:px-2 lg:static lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none"
+            role="tablist"
+            aria-label="Kategori menu"
+          ></div>
+          <div id="menuGrid" class="grid grid-cols-2 gap-3 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+          <div id="orderCheckout" class="mt-6 rounded-2xl border border-maroon-100 bg-cream p-4 sm:mt-8 sm:p-5">
+            <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-extrabold text-maroon-700">Checkout Pesanan ke WhatsApp</h3>
+                <p class="text-[13px] text-maroon-600 sm:text-sm">Isi data ini dulu sebelum kirim struk pesanan.</p>
+              </div>
+              <div class="flex w-full items-center justify-between gap-2 sm:w-auto sm:flex-col sm:items-end">
+                <p class="text-sm font-bold text-maroon-700">Total: <span id="cartTotal">Rp 0</span></p>
+                <button
+                  type="button"
+                  data-open-guide
+                  class="rounded-full border border-maroon-200 bg-white px-3 py-1.5 text-xs font-bold text-maroon-700 transition hover:bg-maroon-50"
+                >
+                  Panduan
+                </button>
+              </div>
+            </div>
+
+            <div id="checkoutSteps" class="mb-4 grid grid-cols-2 gap-2 text-[11px] sm:text-xs">
+              <div data-step="1" class="rounded-xl border border-maroon-100 bg-white px-2 py-2 text-center font-bold text-maroon-400">
+                1. Isi Data Pemesan
+              </div>
+              <div data-step="2" class="rounded-xl border border-maroon-100 bg-white px-2 py-2 text-center font-bold text-maroon-400">
+                2. Konfirmasi Struk WA
+              </div>
+            </div>
+
+            <div class="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+              <div class="space-y-3">
+                <div>
+                  <label for="orderCustomerName" class="mb-1 block text-sm font-bold text-maroon-700">Nama Pemesan</label>
+                  <input
+                    id="orderCustomerName"
+                    type="text"
+                    placeholder="Contoh: Andi"
+                    class="w-full rounded-xl border border-maroon-100 bg-white px-4 py-3 text-sm font-medium text-maroon-700 outline-none ring-maroon-300 transition focus:ring"
+                  />
+                </div>
+
+                <div>
+                  <label for="orderTableNumber" class="mb-1 block text-sm font-bold text-maroon-700">Nomor Meja (wajib)</label>
+                  <input
+                    id="orderTableNumber"
+                    type="text"
+                    required
+                    placeholder="Contoh: A12"
+                    class="w-full rounded-xl border border-maroon-100 bg-white px-4 py-3 text-sm font-medium text-maroon-700 outline-none ring-maroon-300 transition focus:ring"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  data-wa-order
+                  class="w-full rounded-xl bg-spice-500 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-spice-600"
+                >
+                  Kirim Struk Pesanan ke WhatsApp
+                </button>
+              </div>
+
+              <div class="rounded-2xl border border-maroon-100 bg-white p-4 shadow-md shadow-maroon-100/30">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-sm font-extrabold text-maroon-700">Keranjang Anda</p>
+                  <span id="cartItemBadge" class="rounded-full bg-maroon-100 px-2.5 py-1 text-[11px] font-bold text-maroon-700">0 item</span>
+                </div>
+                <p class="mt-1 text-[11px] text-maroon-500">Tap + atau - untuk ubah jumlah pesanan.</p>
+
+                <ul id="cartSummary" class="soft-scroll mt-3 max-h-60 space-y-2.5 overflow-y-auto pr-1 text-sm text-maroon-700">
+                  <li class="rounded-xl border border-dashed border-maroon-200 bg-cream px-3 py-3 text-sm font-medium text-maroon-500">
+                    Keranjang masih kosong.
+                  </li>
+                </ul>
+
+                <div class="mt-3 rounded-xl border border-maroon-100 bg-cream px-3 py-3">
+                  <div class="flex items-center justify-between text-xs font-semibold text-maroon-500">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">Rp 0</span>
+                  </div>
+                  <div class="mt-1.5 flex items-center justify-between text-base font-extrabold text-maroon-700">
+                    <span>Total</span>
+                    <span id="cartGrandTotal">Rp 0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reservasi" class="scroll-mt-24 mx-auto w-full max-w-6xl px-4 pb-10 sm:scroll-mt-28 sm:px-6 sm:pb-14">
+        <div class="reveal overflow-hidden rounded-3xl bg-maroon-700 text-white shadow-glow" data-reveal>
+          <div class="grid lg:grid-cols-2">
+            <div class="relative p-5 sm:p-8 lg:p-10">
+              <div class="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-white/10 float-blob"></div>
+              <div class="absolute -bottom-20 right-0 h-48 w-48 rounded-full bg-spice-500/30 float-blob-slow"></div>
+              <div class="relative">
+                <p class="mb-3 inline-flex rounded-full bg-spice-500 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
+                  Solusi Rombongan
+                </p>
+                <h3 class="font-display text-[1.75rem] leading-tight sm:text-4xl">
+                  Spesial Ramadhan: Reservasi Bukber & Pesanan Nasi Kotak
+                </h3>
+                <p class="mt-3 max-w-xl text-[13px] text-white/90 sm:mt-4 sm:text-base">
+                  Atur acara keluarga, komunitas, atau kantor lebih praktis. Menu bisa disesuaikan budget dan jumlah peserta.
+                </p>
+                <div class="mt-5 grid gap-2 text-[13px] sm:mt-6 sm:text-sm">
+                  <p class="rounded-xl border border-white/15 bg-white/10 px-4 py-3">Paket hemat 5 - 20+ orang</p>
+                  <p class="rounded-xl border border-white/15 bg-white/10 px-4 py-3">Bisa request level pedas & pilihan lauk</p>
+                  <p class="rounded-xl border border-white/15 bg-white/10 px-4 py-3">Pengantaran tepat waktu untuk jam buka puasa</p>
+                </div>
+                <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wide">
+                  <span class="h-2 w-2 rounded-full bg-spice-400"></span>
+                  Slot Akhir Pekan Cepat Penuh
+                </div>
+                <div class="mt-3 max-w-sm rounded-2xl border border-white/20 bg-black/15 px-4 py-3">
+                  <p class="text-[11px] font-bold uppercase tracking-wide text-white/80">Sisa Slot Hari Ini</p>
+                  <div class="mt-1 flex items-center justify-between text-sm font-extrabold">
+                    <span><span id="promoSlotCount">12</span> slot tersisa</span>
+                    <span class="rounded-full bg-white/20 px-2.5 py-1 text-xs font-bold text-white/95">
+                      reset <span id="promoCountdown">--:--:--</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form id="waForm" class="bg-cream p-5 text-maroon-700 sm:p-8 lg:p-10">
+              <h4 class="mb-2 text-xl font-extrabold">Cek Ketersediaan Acara</h4>
+              <p class="mb-5 text-[13px] text-maroon-600 sm:text-sm">Tim admin akan kirim rekomendasi paket sesuai jumlah tamu Anda.</p>
+              <div class="space-y-4">
+                <div>
+                  <label for="nama" class="mb-1 block text-sm font-bold">Nama</label>
+                  <input
+                    id="nama"
+                    name="nama"
+                    type="text"
+                    required
+                    placeholder="Contoh: Bapak Fadli"
+                    class="w-full rounded-xl border border-maroon-100 bg-white px-4 py-3 text-sm font-medium outline-none ring-maroon-300 transition focus:ring"
+                  />
+                </div>
+                <div>
+                  <label for="tanggal" class="mb-1 block text-sm font-bold">Tanggal Acara</label>
+                  <input
+                    id="tanggal"
+                    name="tanggal"
+                    type="date"
+                    required
+                    class="w-full rounded-xl border border-maroon-100 bg-white px-4 py-3 text-sm font-medium outline-none ring-maroon-300 transition focus:ring"
+                  />
+                </div>
+                <div>
+                  <label for="jumlah" class="mb-1 block text-sm font-bold">Jumlah Orang</label>
+                  <select
+                    id="jumlah"
+                    name="jumlah"
+                    required
+                    class="w-full rounded-xl border border-maroon-100 bg-white px-4 py-3 text-sm font-medium outline-none ring-maroon-300 transition focus:ring"
+                  >
+                    <option value="">Pilih jumlah peserta</option>
+                    <option>5 - 8 orang</option>
+                    <option>9 - 12 orang</option>
+                    <option>13 - 16 orang</option>
+                    <option>17 - 20 orang</option>
+                    <option>20+ orang</option>
+                  </select>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full rounded-xl bg-spice-500 px-5 py-3 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-spice-600"
+                >
+                  Cek Ketersediaan via WhatsApp
+                </button>
+                <p class="text-xs text-maroon-500">
+                  Nomor WA dikelola dari satu sumber config agar konsisten di seluruh CTA.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6 sm:pb-14">
+        <div class="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+          <div class="reveal" data-reveal>
+            <p class="text-sm font-bold uppercase tracking-wide text-maroon-600">Testimoni & Layanan</p>
+            <h3 class="font-display text-[1.75rem] text-maroon-700 sm:text-4xl">Dipercaya Untuk Rasa, Kecepatan, dan Kebersihan</h3>
+            <p class="mt-2 text-sm text-maroon-600">Real proof dari pelanggan tetap. Skor rata-rata 4.9 dari 1.280+ ulasan.</p>
+            <div class="mt-5 grid gap-4 sm:grid-cols-2">
+              <article class="card-spotlight rounded-2xl border border-maroon-100/60 bg-white p-5 shadow-md shadow-maroon-100/40">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="grid h-10 w-10 place-content-center rounded-full bg-maroon-100 text-sm font-extrabold text-maroon-700">RN</span>
+                    <div>
+                      <p class="text-sm font-extrabold text-maroon-700">Rina N.</p>
+                      <p class="text-[11px] text-maroon-500">Keluarga - Banda Aceh</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 text-[11px] font-bold text-amber-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.88 6.5.95-4.7 4.58 1.1 6.47L12 17.3l-5.8 3.08 1.1-6.47-4.7-4.58 6.5-.95L12 2.5Z"/></svg>
+                    5.0
+                  </span>
+                </div>
+                <p class="mt-3 text-sm leading-6 text-maroon-700">
+                  "Tempat bersih, meja cepat dibersihkan, dan rasa Mie Aceh selalu konsisten."
+                </p>
+                <p class="mt-3 inline-flex rounded-full bg-maroon-50 px-3 py-1 text-[11px] font-bold text-maroon-600">
+                  Bersih, cepat, rasa konsisten
+                </p>
+              </article>
+              <article class="card-spotlight rounded-2xl border border-maroon-100/60 bg-white p-5 shadow-md shadow-maroon-100/40">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="grid h-10 w-10 place-content-center rounded-full bg-maroon-100 text-sm font-extrabold text-maroon-700">YG</span>
+                    <div>
+                      <p class="text-sm font-extrabold text-maroon-700">Yoga P.</p>
+                      <p class="text-[11px] text-maroon-500">Admin Kantor</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 text-[11px] font-bold text-amber-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.88 6.5.95-4.7 4.58 1.1 6.47L12 17.3l-5.8 3.08 1.1-6.47-4.7-4.58 6.5-.95L12 2.5Z"/></svg>
+                    5.0
+                  </span>
+                </div>
+                <p class="mt-3 text-sm leading-6 text-maroon-700">
+                  "Nasi kotak untuk 35 orang datang on-time, packing rapi, dan rasanya enak semua."
+                </p>
+                <p class="mt-3 inline-flex rounded-full bg-maroon-50 px-3 py-1 text-[11px] font-bold text-maroon-600">
+                  Tepat waktu, porsi pas, aman acara
+                </p>
+              </article>
+              <article class="card-spotlight rounded-2xl border border-maroon-100/60 bg-white p-5 shadow-md shadow-maroon-100/40">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="grid h-10 w-10 place-content-center rounded-full bg-maroon-100 text-sm font-extrabold text-maroon-700">SH</span>
+                    <div>
+                      <p class="text-sm font-extrabold text-maroon-700">Sahrul H.</p>
+                      <p class="text-[11px] text-maroon-500">Komunitas Motor</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 text-[11px] font-bold text-amber-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.88 6.5.95-4.7 4.58 1.1 6.47L12 17.3l-5.8 3.08 1.1-6.47-4.7-4.58 6.5-.95L12 2.5Z"/></svg>
+                    4.8
+                  </span>
+                </div>
+                <p class="mt-3 text-sm leading-6 text-maroon-700">
+                  "Saat ramai tetap teratur. Pelayanan ramah dan pesanan masuk tanpa salah item."
+                </p>
+                <p class="mt-3 inline-flex rounded-full bg-maroon-50 px-3 py-1 text-[11px] font-bold text-maroon-600">
+                  Service ramah, alur pesanan jelas
+                </p>
+              </article>
+              <article class="card-spotlight rounded-2xl border border-maroon-100/60 bg-white p-5 shadow-md shadow-maroon-100/40">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="grid h-10 w-10 place-content-center rounded-full bg-maroon-100 text-sm font-extrabold text-maroon-700">ND</span>
+                    <div>
+                      <p class="text-sm font-extrabold text-maroon-700">Nadya D.</p>
+                      <p class="text-[11px] text-maroon-500">Mahasiswa</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 text-[11px] font-bold text-amber-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.88 6.5.95-4.7 4.58 1.1 6.47L12 17.3l-5.8 3.08 1.1-6.47-4.7-4.58 6.5-.95L12 2.5Z"/></svg>
+                    5.0
+                  </span>
+                </div>
+                <p class="mt-3 text-sm leading-6 text-maroon-700">
+                  "Ayam Tangkap favorit banget. Pesan malam tetap datang hangat dan kemasan aman."
+                </p>
+                <p class="mt-3 inline-flex rounded-full bg-maroon-50 px-3 py-1 text-[11px] font-bold text-maroon-600">
+                  Hangat saat diterima, repeat order tinggi
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <aside class="reveal rounded-3xl border border-maroon-100/70 bg-white p-6 shadow-lg shadow-maroon-100/40 sm:p-7" data-reveal>
+            <h4 class="text-lg font-extrabold text-maroon-700">Mitra Pengiriman</h4>
+            <p class="mt-1 text-sm text-maroon-600">Channel favorit pelanggan untuk order cepat di Banda Aceh.</p>
+            <div class="mt-4 grid gap-3">
+              <div class="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3">
+                <span class="grid h-10 w-10 place-content-center rounded-full bg-emerald-600 text-xs font-extrabold text-white">GF</span>
+                <div>
+                  <p class="text-sm font-bold text-emerald-700">GoFood</p>
+                  <p class="text-xs text-emerald-600">Aktif dan cepat untuk jam makan siang</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 px-4 py-3">
+                <span class="grid h-10 w-10 place-content-center rounded-full bg-green-600 text-xs font-extrabold text-white">GR</span>
+                <div>
+                  <p class="text-sm font-bold text-green-700">GrabFood</p>
+                  <p class="text-xs text-green-600">Coverage stabil untuk area perkotaan</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 rounded-xl border border-maroon-100 bg-maroon-50 px-4 py-3">
+                <span class="grid h-10 w-10 place-content-center rounded-full bg-maroon-600 text-xs font-extrabold text-white">PK</span>
+                <div>
+                  <p class="text-sm font-bold text-maroon-700">Pickup Mandiri</p>
+                  <p class="text-xs text-maroon-600">Antrian diprioritaskan untuk pre-order</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-2xl bg-cream p-4">
+              <p class="text-xs font-bold uppercase tracking-wide text-maroon-500">Kontak Utama</p>
+              <a data-business-phone-link class="mt-1 block text-lg font-extrabold text-maroon-700"></a>
+              <p class="mt-1 text-xs text-maroon-600">Respon admin: 10.00 - 22.00 WIB</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer id="lokasi" class="scroll-mt-24 border-t border-maroon-100 bg-white/90 pb-28 pt-10 sm:scroll-mt-28 sm:pb-10 sm:pt-12">
+      <div class="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-2">
+        <div class="reveal space-y-5" data-reveal>
+          <div>
+            <p class="text-sm font-bold uppercase tracking-wide text-maroon-600">Lokasi</p>
+            <h4 class="font-display text-[1.75rem] text-maroon-700 sm:text-3xl">DoozeKuliner - Banda Aceh</h4>
+            <p class="mt-2 text-[13px] text-maroon-700 sm:text-sm">
+              Jl. Teuku Umar No. 88, Kuta Alam, Kota Banda Aceh, Aceh.
+            </p>
+          </div>
+
+          <iframe
+            title="Peta Lokasi Banda Aceh"
+            src="https://www.google.com/maps?q=Banda+Aceh&output=embed"
+            class="h-64 w-full rounded-2xl border border-maroon-100"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <div class="reveal rounded-3xl border border-maroon-100/80 bg-cream p-5 sm:p-6" data-reveal>
+          <h5 id="lokasi-jam" class="text-lg font-extrabold text-maroon-700 sm:text-xl">Jam Operasional</h5>
+          <div class="mt-3 rounded-2xl border border-maroon-100 bg-white p-3 text-[13px] text-maroon-700 sm:text-sm">
+            <p><span class="font-bold">Hari ini:</span> 10.00 - 22.00 WIB</p>
+            <a
+              href="https://maps.google.com/?q=Banda+Aceh"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 inline-flex rounded-full bg-maroon-600 px-3 py-1.5 text-xs font-extrabold text-white"
+            >
+              Buka Maps
+            </a>
+          </div>
+
+          <details class="mt-3 rounded-2xl border border-maroon-100 bg-white p-3 text-[13px] text-maroon-700 sm:text-sm">
+            <summary class="cursor-pointer font-bold text-maroon-700">Lihat Detail Jam Operasional</summary>
+            <div class="mt-2 space-y-2">
+              <p><span class="font-bold">Senin - Kamis:</span> 10.00 - 22.00 WIB</p>
+              <p><span class="font-bold">Jumat:</span> 10.00 - 14.00 WIB, 16.00 - 22.00 WIB (istirahat 14.00 - 16.00)</p>
+              <p><span class="font-bold">Sabtu - Minggu:</span> 09.30 - 22.30 WIB</p>
+              <p><span class="font-bold">Dapur tutup:</span> 30 menit sebelum jam operasional berakhir</p>
+            </div>
+          </details>
+
+          <div class="mt-4 rounded-2xl border border-maroon-100 bg-white p-3 sm:hidden">
+            <p class="mb-2 text-[11px] font-bold uppercase tracking-wide text-maroon-500">Aksi Cepat Mobile</p>
+            <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-bold">
+              <a
+                href="https://maps.google.com/?q=Banda+Aceh"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-xl border border-maroon-100 bg-cream px-2 py-2 text-maroon-700"
+              >
+                Maps
+              </a>
+              <a href="#lokasi-jam" class="rounded-xl border border-maroon-100 bg-cream px-2 py-2 text-maroon-700">Jam</a>
+              <a data-business-biolink target="_blank" rel="noopener noreferrer" class="rounded-xl border border-maroon-100 bg-cream px-2 py-2 text-maroon-700">
+                Lynk.id
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-2xl bg-white p-4">
+            <p class="text-xs font-bold uppercase tracking-wide text-maroon-500">Akses Semua Promo & Sosial Media</p>
+            <a
+              data-business-biolink
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 hidden rounded-full bg-maroon-600 px-5 py-2 text-sm font-extrabold text-white transition hover:bg-maroon-700 sm:inline-flex"
+            >
+              Buka Bio-Link (Lynk.id)
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="fixed bottom-6 right-6 z-40 hidden md:block">
+      <a
+        data-wa-order
+        target="_blank"
+        rel="noopener noreferrer"
+        class="subtle-pulse inline-flex items-center gap-2 rounded-full bg-spice-500 px-5 py-3 text-sm font-extrabold text-white shadow-2xl transition hover:bg-spice-600"
+      >
+        <span class="inline-flex h-2 w-2 rounded-full bg-white"></span>
+        Pesan via WhatsApp
+      </a>
+    </div>
+
+    <div id="miniCartBar" class="fixed bottom-0 left-0 right-0 z-40 border-t border-maroon-100 bg-white/95 shadow-2xl sm:hidden">
+      <div class="mx-auto w-full max-w-lg px-3 pb-[calc(env(safe-area-inset-bottom)+0.7rem)] pt-3">
+        <a
+          id="miniCartAction"
+          href="#menu"
+          class="flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-maroon-700 to-spice-500 px-4 py-3 text-white"
+        >
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wide text-white/85">Aksi Utama Mobile</p>
+            <p id="miniCartActionLabel" class="text-sm font-extrabold">Mulai Pilih Menu</p>
+          </div>
+          <div class="text-right">
+            <p class="text-sm font-extrabold"><span id="miniCartCount">0</span> item</p>
+            <p id="miniCartTotal" class="text-[11px] font-bold text-white/85">Rp 0</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div id="quickMenuSheet" class="fixed inset-0 z-[55] hidden sm:hidden">
+      <div data-quick-backdrop class="absolute inset-0 bg-black/45"></div>
+      <div class="absolute inset-x-0 bottom-0 rounded-t-3xl border-t border-maroon-100 bg-white p-5 pb-[calc(env(safe-area-inset-bottom)+1rem)] shadow-2xl">
+        <div class="mb-4 flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-maroon-700">Menu Cepat</h3>
+          <button type="button" data-close-quick-menu class="rounded-full bg-maroon-50 px-2.5 py-1 text-xs font-bold text-maroon-700">Tutup</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="#menu" data-close-quick-menu class="rounded-xl border border-maroon-100 bg-cream px-3 py-3 text-center text-sm font-bold text-maroon-700">Lihat Menu</a>
+          <a href="#orderCheckout" data-close-quick-menu class="rounded-xl border border-maroon-100 bg-cream px-3 py-3 text-center text-sm font-bold text-maroon-700">Checkout</a>
+          <a href="#reservasi" data-close-quick-menu class="rounded-xl border border-maroon-100 bg-cream px-3 py-3 text-center text-sm font-bold text-maroon-700">Reservasi</a>
+          <a href="#lokasi" data-close-quick-menu class="rounded-xl border border-maroon-100 bg-cream px-3 py-3 text-center text-sm font-bold text-maroon-700">Lokasi</a>
+        </div>
+        <button
+          type="button"
+          data-open-guide
+          class="mt-3 w-full rounded-xl bg-spice-500 px-4 py-2.5 text-sm font-extrabold text-white"
+        >
+          Buka Panduan
+        </button>
+        <button
+          type="button"
+          data-install-app
+          class="mt-2 hidden w-full rounded-xl border border-maroon-100 bg-maroon-50 px-4 py-2.5 text-sm font-extrabold text-maroon-700"
+        >
+          Install App
+        </button>
+      </div>
+    </div>
+
+    <div id="guideModal" class="fixed inset-0 z-[60] hidden">
+      <div data-guide-backdrop class="absolute inset-0 bg-black/45"></div>
+      <div class="relative mx-auto mt-16 w-[92%] max-w-lg rounded-3xl border border-maroon-100 bg-white p-5 shadow-2xl sm:mt-24 sm:p-6">
+        <div class="mb-3 flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-maroon-700">Panduan Penggunaan App</h3>
+            <p class="text-sm text-maroon-600">Ikuti langkah berikut agar pesanan masuk dengan benar.</p>
+          </div>
+          <button type="button" data-close-guide class="rounded-full bg-maroon-50 px-2.5 py-1 text-xs font-bold text-maroon-700">
+            Tutup
+          </button>
+        </div>
+
+        <ol class="space-y-2 text-sm text-maroon-700">
+          <li class="rounded-xl border border-maroon-100 bg-cream px-3 py-2"><span class="font-extrabold">1.</span> Scan barcode di meja restoran.</li>
+          <li class="rounded-xl border border-maroon-100 bg-cream px-3 py-2"><span class="font-extrabold">2.</span> Buka halaman menu dari hasil scan.</li>
+          <li class="rounded-xl border border-maroon-100 bg-cream px-3 py-2"><span class="font-extrabold">3.</span> Pilih menu lalu tap <span class="font-bold">Tambah ke Pesanan</span>.</li>
+          <li class="rounded-xl border border-maroon-100 bg-cream px-3 py-2"><span class="font-extrabold">4.</span> Isi <span class="font-bold">Nama Pemesan</span> dan <span class="font-bold">Nomor Meja</span> (wajib).</li>
+          <li class="rounded-xl border border-maroon-100 bg-cream px-3 py-2"><span class="font-extrabold">5.</span> Tap <span class="font-bold">Kirim Struk Pesanan ke WhatsApp</span> dan tunggu konfirmasi.</li>
+        </ol>
+
+        <button
+          type="button"
+          data-close-guide
+          class="mt-4 w-full rounded-xl bg-maroon-600 px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-maroon-700"
+        >
+          Saya Paham
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="orderToast"
+      class="pointer-events-none fixed left-4 right-4 bottom-24 z-50 translate-y-4 rounded-2xl bg-maroon-700 px-4 py-3 text-sm font-bold text-white opacity-0 shadow-xl transition-all duration-300 sm:left-auto sm:right-4 sm:bottom-auto sm:top-24 sm:w-auto sm:translate-y-0 sm:translate-x-8"
+      aria-live="polite"
+    ></div>
+
+  </body>
+</html>
